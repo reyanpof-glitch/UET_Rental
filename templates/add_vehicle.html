@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm p-4">
+      <h3 class="mb-3">Add Vehicle</h3>
+      <form method="POST" enctype="multipart/form-data">
+        <div class="mb-2">
+          <label class="form-label">Car Name</label>
+          <input class="form-control" name="name" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Model</label>
+          <input class="form-control" name="model" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Hourly Rate (PKR)</label>
+          <input type="number" class="form-control" name="rate" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">License Plate</label>
+          <input class="form-control" name="plate" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Your Phone Number</label>
+          <input class="form-control" name="phone" required placeholder="e.g. 0300-1234567">
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Your Registration Number</label>
+          <input class="form-control" name="reg_number" required placeholder="e.g. 22-SE-01">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Upload Photo</label>
+          <input type="file" class="form-control" name="image" accept="image/*">
+        </div>
+        <div class="d-grid">
+          <button class="btn btn-uet">Create Vehicle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

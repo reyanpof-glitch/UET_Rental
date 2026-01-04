@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <h3 class="mb-3">{{ car.name }} — Booking</h3>
+        {% if hours is defined and total is defined %}
+        <div class="alert alert-success">
+            <p class="mb-1">You requested <strong>{{ car.name }}</strong> for <strong>{{ hours }}</strong> hours.</p>
+            <h2 class="mt-2">Total: PKR {{ total }}</h2>
+            <p class="text-muted small">Status: <strong>{{ status or 'Pending' }}</strong></p>
+        </div>
+
+        <h5 class="mt-3">Payment Details</h5>
+        <div class="border p-3 bg-light">
+            <p class="mb-1">Method: <strong>{{ payment_method or '—' }}</strong></p>
+            {% if payment_method in ['EasyPaisa','JazzCash'] %}
+            <p class="mb-1">Transaction: <strong>{{ request.form.get('transaction_id','(none)') or '(none)' }}</strong></p>
+            {% endif %}
+            <p class="mb-0 small text-muted">We saved your booking request; the owner/admin will confirm it shortly.</p>
+        </div>
+
+        {% else %}
+        <form method="POST">
+            <div class="mb-3 text-start">
+                <label class="form-label">Vehicle</label>
+                <input class="form-control" value="{{ car.name }} ({{ car.model }}) — PKR {{ car.rate }}/hr" readonly>
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label">Hours</label>
+                <input type="number" name="hours" class="form-control" value="1" min="1" required>
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label">Contact Phone</label>
+                <input type="text" name="contact_phone" class="form-control" placeholder="e.g. 0300-1234567" required>
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label">Payment Method</label>
+                <select name="payment_method" class="form-select">
+                    <option value="COD">Cash on Delivery (COD)</option>
+                    <option value="EasyPaisa">EasyPaisa</option>
+                    <option value="JazzCash">JazzCash</option>
+                </select>
+            </div>
+            <div class="mb-3 text-start" id="txn-field" style="display:none;">
+                <label class="form-label">Transaction ID (if paid)</label>
+                <input type="text" name="transaction_id" class="form-control" placeholder="Enter transaction ID">
+            </div>
+            <div class="d-grid">
+                <button class="btn btn-uet">Send Booking Request</button>
+            </div>
+        </form>
+        <script>
+            // show transaction field only for online methods
+            const pm = document.querySelector('select[name="payment_method"]');
+            const txn = document.getElementById('txn-field');
+            pm && pm.addEventListener('change', function(){ txn.style.display = (this.value==='EasyPaisa'||this.value==='JazzCash') ? 'block' : 'none'; });
+        </script>
+        {% endif %}
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

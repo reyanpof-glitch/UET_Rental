@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+  <h3>Messages</h3>
+  <div class="list-group mt-3">
+    {% for c in convos %}
+      <a href="{{ url_for('chat', other_id=c.user.id) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+        <div>
+          <div class="fw-bold">{{ c.user.username }}</div>
+          <div class="small text-muted">{{ c.last.content[:80] }}{% if c.last.content|length > 80 %}...{% endif %}</div>
+        </div>
+        <div class="text-end">
+          {% if c.unread and c.unread > 0 %}
+            <span class="badge bg-warning text-dark">{{ c.unread }}</span>
+          {% endif %}
+          <div class="small text-muted">{{ c.last.timestamp.strftime('%Y-%m-%d %H:%M') }}</div>
+        </div>
+      </a>
+    {% else %}
+      <div class="alert alert-info">No conversations yet. Use "Message Owner" on a vehicle to start a conversation.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

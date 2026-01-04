@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    /* Full Screen Centering Container */
+    .auth-wrapper {
+        min-height: calc(100vh - 70px); /* Adjusts for navbar height */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        /* Radial gradient matching the premium home theme */
+        background: radial-gradient(circle at bottom right, var(--uet-blue) 0%, #003366 40%, #ffffff 100%);
+        margin: 0;
+        padding: 40px 20px;
+    }
+
+    /* Glassmorphism Card */
+    .auth-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 30px;
+        padding: 45px;
+        width: 100%;
+        max-width: 500px;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    .auth-card h2 {
+        font-weight: 800;
+        color: #001a33;
+        letter-spacing: -1.5px;
+        margin-bottom: 10px;
+    }
+
+    /* Modern Floating-style Inputs */
+    .form-control-custom {
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        border-radius: 12px;
+        padding: 12px 20px;
+        width: 100%;
+        margin-bottom: 15px;
+        transition: 0.3s ease;
+    }
+
+    .form-control-custom:focus {
+        background: #ffffff;
+        border-color: var(--accent-cyan);
+        box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+        outline: none;
+    }
+
+    /* Gradient Button */
+    .btn-auth {
+        background: linear-gradient(45deg, #007bff, #00d4ff);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        font-weight: 700;
+        width: 100%;
+        margin-top: 10px;
+        transition: 0.3s;
+    }
+
+    .btn-auth:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 212, 255, 0.4);
+        color: white;
+    }
+
+    .login-link {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .login-link:hover {
+        color: #00d4ff;
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2>Join the Fleet</h2>
+        <p class="text-muted mb-4 small">Create your UET account for premium campus transport</p>
+        
+        <form method="POST">
+            <div class="text-start">
+                <label class="small fw-bold text-muted ms-2 mb-1">Full Name</label>
+                <input class="form-control-custom" name="username" placeholder="Enter username" required>
+            </div>
+
+            <div class="text-start">
+                <label class="small fw-bold text-muted ms-2 mb-1">Registration Number</label>
+                <input class="form-control-custom" name="reg_number" placeholder="e.g. 2021-UET-TAX-123" required>
+            </div>
+
+            <div class="text-start">
+                <label class="small fw-bold text-muted ms-2 mb-1">Department</label>
+                <input class="form-control-custom" name="department" placeholder="e.g. Computer Engineering">
+            </div>
+
+            <div class="text-start">
+                <label class="small fw-bold text-muted ms-2 mb-1">Password</label>
+                <input class="form-control-custom" name="password" type="password" placeholder="Create a strong password" required>
+            </div>
+
+            <button class="btn-auth shadow">Create Account</button>
+        </form>
+        
+        <div class="mt-4 small text-muted">
+            Already have an account? <a href="{{ url_for('login') }}" class="login-link">Sign in here</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

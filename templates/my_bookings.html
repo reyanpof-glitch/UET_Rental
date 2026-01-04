@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">My Rental History</h2>
+<div class="table-responsive">
+    <table class="table table-striped card shadow-sm">
+        <thead class="bg-uet text-white">
+            <tr>
+                <th>Date</th>
+                <th>Car</th>
+                <th>Hours</th>
+                <th>Total Price</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ b.car.name }}</td>
+                <td>{{ b.hours }}</td>
+                <td>PKR {{ b.total_price }}</td>
+                <td><span class="badge {% if b.status == 'Pending' %}bg-warning{% else %}bg-success{% endif %}">{{ b.status }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

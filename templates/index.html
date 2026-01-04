@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    /* Full Width Hero Fix */
+    .hero {
+        height: 100vh;
+        width: 100%;
+        margin: 0;
+        /* Modern Gradient: Deep Midnight to Soft White */
+        background: radial-gradient(circle at top right, var(--uet-blue) 0%, #003366 40%, #ffffff 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 50px;
+        border-radius: 30px;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        max-width: 900px;
+        margin: 0 20px;
+    }
+
+    .hero h1 {
+        font-size: 4.5rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: #001a33;
+        margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+        background: linear-gradient(to right, #007bff, #00d4ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+        color: #444;
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto 40px;
+    }
+
+    /* Modern Footer */
+    .footer {
+        background: #000b14;
+        color: #888;
+        padding: 80px 0 40px;
+    }
+    
+    .footer h5 { color: white; font-weight: 700; margin-bottom: 20px; }
+    .footer-link { color: #888; text-decoration: none; transition: 0.3s; }
+    .footer-link:hover { color: #00d4ff; }
+</style>
+
+<div class="hero">
+    <div class="glass-card">
+        <h6 class="text-uppercase fw-bold mb-3" style="color: var(--electric-blue); letter-spacing: 3px;">UET Taxila Official</h6>
+        <h1>Premium <span>Campus Mobility</span></h1>
+        <p>Experience the highest standard of travel within the UET community. Affordable, secure, and ready when you are.</p>
+        
+        <div class="d-flex gap-3 justify-content-center">
+            <a href="{{ url_for('login') }}" class="btn btn-uet btn-lg px-5 rounded-pill shadow-lg">Book Now</a>
+            <a href="#features" class="btn btn-outline-dark btn-lg px-5 rounded-pill">Features</a>
+        </div>
+    </div>
+</div>
+
+<section id="features" class="py-5 bg-white">
+    <div class="container text-center py-5">
+        <h2 class="fw-bold mb-5">Built for Students & Faculty</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 shadow-sm border h-100">
+                    <div class="display-5 mb-3">🛡️</div>
+                    <h5 class="fw-bold">Security First</h5>
+                    <p class="small text-muted">Directly linked with campus security for your peace of mind.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 shadow-sm border h-100">
+                    <div class="display-5 mb-3">💎</div>
+                    <h5 class="fw-bold">Elite Fleet</h5>
+                    <p class="small text-muted">Access top-tier sedans and SUVs at subsidized rates.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 shadow-sm border h-100">
+                    <div class="display-5 mb-3">⚡</div>
+                    <h5 class="fw-bold">Instant Access</h5>
+                    <p class="small text-muted">Book your ride in under 60 seconds via our digital portal.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="available" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="fw-bold mb-4 text-center">Available Vehicles</h2>
+        <div class="row g-4">
+            {% for car in cars %}
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    {% if car.image_url and car.image_url.startswith('http') %}
+                    <img src="{{ car.image_url }}" class="card-img-top" style="height:200px; object-fit:cover;" alt="{{ car.name }}">
+                    {% elif car.image_url %}
+                    <img src="{{ url_for('static', filename=car.image_url) }}" class="card-img-top" style="height:200px; object-fit:cover;" alt="{{ car.name }}">
+                    {% else %}
+                    <img src="https://picsum.photos/seed/default/800/450" class="card-img-top" style="height:200px; object-fit:cover;" alt="{{ car.name }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ car.name }} <small class="text-muted">({{ car.model }})</small></h5>
+                        <p class="mb-1">Plate: <strong>{{ car.plate }}</strong></p>
+                        <p class="fw-bold text-primary">PKR {{ car.rate }} / Hour</p>
+                        <div class="small text-muted">Posted by: {% if car.owner_reg %}{{ car.owner_reg }}{% else %}Unknown{% endif %} • {{ car.owner_phone or '—' }}</div>
+                        {% if current_user.is_authenticated %}
+                        <a class="btn btn-uet w-100" href="{{ url_for('checkout', car_id=car.id) }}">Rent Now</a>
+                        {% else %}
+                        <a class="btn btn-outline-primary w-100" href="{{ url_for('login') }}">Login to Rent</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <h5>UET RENTAL SYSTEM</h5>
+                <p>Providing safe and reliable transport solutions since 2026. Designed exclusively for the UET Taxila community.</p>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="/" class="footer-link">Home</a></li>
+                    <li><a href="{{ url_for('login') }}" class="footer-link">Login</a></li>
+                    <li><a href="{{ url_for('signup') }}" class="footer-link">Sign Up</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h5>Contact Info</h5>
+                <p class="mb-1">UET Taxila, Punjab</p>
+                <p class="mb-1">reyanpof@gmail.com</p>
+                <p>+92 311 5420</p>
+            </div>
+        </div>
+        <hr style="border-color: rgba(255,255,255,0.1);">
+        <p class="text-center small mb-0">&copy; 2026 UET Taxila. All Rights Reserved.</p>
+    </div>
+</footer>
+{% endblock %}

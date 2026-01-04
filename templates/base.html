@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UET Taxila Car Rental</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { 
+            --uet-blue: #001a33; 
+            --electric-blue: #007bff;
+            --accent-cyan: #00d4ff;
+        }
+        
+        body { 
+            background-color: #f8f9fa; 
+            margin: 0; 
+            padding: 0; 
+            overflow-x: hidden; /* Removes horizontal scroll */
+        }
+
+        /* Full Width Navigation */
+        .navbar { 
+            background-color: var(--uet-blue) !important; 
+            padding: 1rem 5%; 
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* This is the fix for the side borders */
+        .main-wrapper {
+            width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+
+        .btn-uet { 
+            background: linear-gradient(45deg, var(--electric-blue), var(--accent-cyan));
+            color: white; 
+            border: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-uet:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,212,255,0.4); color: white; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+    <a class="navbar-brand fw-bold" href="/">UET <span style="color: var(--accent-cyan);">RENTAL</span></a>
+    <div class="ms-auto d-flex align-items-center">
+        {% if current_user.is_authenticated %}
+                <a class="nav-link text-white me-3" href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a class="nav-link text-white me-3" href="{{ url_for('notifications') }}">🔔 Notifications ({{ unread_count }})</a>
+                <a class="nav-link text-white me-3" href="{{ url_for('messages') }}">💬 Messages ({% if unread_messages is defined %}{{ unread_messages }}{% else %}0{% endif %})</a>
+            <span class="text-white-50 me-3 small">Welcome, {{ current_user.username }}</span>
+            <a class="btn btn-sm btn-outline-light rounded-pill px-3" href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a class="nav-link text-white me-3" href="{{ url_for('login') }}">Login</a>
+            <a class="btn btn-uet btn-sm rounded-pill px-4" href="{{ url_for('signup') }}">Sign Up</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="main-wrapper">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="container mt-3">
+                    {% for m in messages %}
+                        <div class="alert alert-info">{{ m }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
